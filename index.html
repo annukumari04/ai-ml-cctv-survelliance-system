@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAIAS - Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #0f172a; /* Slate 900 */
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: white;
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            min-height: 550px;
+        }
+
+        /* Left Side (Branding) */
+        .branding-side {
+            background: #4338ca; /* Indigo 700 */
+            width: 45%;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .branding-side i {
+            font-size: 80px;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .branding-side h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .branding-side p {
+            font-style: italic;
+            color: #c7d2fe;
+            line-height: 1.6;
+        }
+
+        .project-info {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #6366f1;
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        /* Right Side (Form) */
+        .form-side {
+            width: 55%;
+            padding: 50px;
+            background: #f9fafb;
+        }
+
+        .form-header h2 {
+            font-size: 1.8rem;
+            color: #1f2937;
+            margin-bottom: 5px;
+        }
+
+        .form-header p {
+            color: #6b7280;
+            margin-bottom: 30px;
+        }
+
+        /* Role Switcher */
+        .role-switcher {
+            display: flex;
+            background: #e5e7eb;
+            padding: 4px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .role-btn {
+            flex: 1;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+            background: transparent;
+            color: #4b5563;
+        }
+
+        .role-btn.active {
+            background: white;
+            color: #4338ca;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Inputs */
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #4338ca;
+            box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.1);
+        }
+
+        /* Buttons */
+        .btn-signin {
+            width: 100%;
+            background: #4338ca;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .btn-signin:hover {
+            background: #3730a3;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 25px 0;
+            color: #9ca3af;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .divider span {
+            padding: 0 15px;
+        }
+
+        .btn-face {
+            width: 100%;
+            background: white;
+            color: #4338ca;
+            border: 2px solid #4338ca;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: 0.3s;
+        }
+
+        .btn-face:hover {
+            background: #f5f3ff;
+        }
+
+        @media (max-width: 768px) {
+            .login-card { flex-direction: column; }
+            .branding-side, .form-side { width: 100%; }
+            .branding-side { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <div class="branding-side">
+            <i class="fa-solid fa-shield-halved"></i>
+            <h1>FAIAS</h1>
+            <p>"Facial Authentication & Intrusion Alert System - Secure, Smart, and Real-time Monitoring."</p>
+            <div class="project-info">
+                Banasthali Vidyapith Project <br>
+                Department of Computer Science
+            </div>
+        </div>
+
+        <div class="form-side">
+            <div class="form-header">
+                <h2 id="login-title">Welcome Back</h2>
+                <p>Please enter your details to login</p>
+            </div>
+
+            <div class="role-switcher">
+                <button class="role-btn active" onclick="switchRole(this, 'User')">User Login</button>
+                <button class="role-btn" onclick="switchRole(this, 'Admin')">Admin Login</button>
+            </div>
+
+            <form action="/login" method="POST">
+                <div class="input-group">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" placeholder="Username" required>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" placeholder="Password" required>
+                </div>
+
+                <button type="submit" class="btn-signin">SIGN IN</button>
+
+                <div class="divider">
+                    <span>OR</span>
+                </div>
+
+                
+            </form>
+
+            <p style="text-align: center; margin-top: 30px; font-size: 0.8rem; color: #9ca3af;">
+                Forgot password? Contact Administrator
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function switchRole(btn, role) {
+            // Remove active class from all buttons
+            document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+            // Add active class to clicked button
+            btn.classList.add('active');
+            // Update UI text based on role
+            document.getElementById('login-title').innerText = role + ' Access';
+        }
+
+        function demoFaceID() {
+            alert("Starting Facial Scanner...\nEnsure your webcam is enabled.");
+        }
+    </script>
+</body>
+</html>

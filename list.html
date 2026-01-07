@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAIAS - Authorized User Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary: #4338ca; --dark: #0f172a; --bg: #f8fafc; --success: #10b981; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg); display: flex; height: 100vh; }
+
+        /* Sidebar */
+        .sidebar { width: 260px; background: var(--dark); color: white; padding: 20px; }
+        .sidebar h2 { margin-bottom: 30px; font-size: 1.2rem; border-bottom: 1px solid #1e293b; padding-bottom: 10px; }
+        .nav-item { padding: 12px; border-radius: 8px; cursor: pointer; color: #94a3b8; transition: 0.3s; margin-bottom: 5px; }
+        .nav-item.active { background: #1e293b; color: white; font-weight: 600; }
+
+        /* Main Content */
+        .main-content { flex-grow: 1; padding: 30px; overflow-y: auto; }
+        
+        /* Team Header Bar */
+        .team-admin-header { 
+            background: white; 
+            padding: 15px 25px; 
+            border-radius: 12px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+            border: 1px solid #e2e8f0;
+        }
+
+        .admin-avatars { display: flex; align-items: center; gap: 8px; }
+        .admin-tag { font-size: 0.75rem; background: #e0e7ff; color: #4338ca; padding: 2px 8px; border-radius: 4px; font-weight: 700; margin-left: 10px;}
+
+        /* Table Design */
+        .table-card { background: white; border-radius: 15px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); overflow: hidden; }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th { background: #f1f5f9; padding: 18px; font-size: 0.75rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px; }
+        td { padding: 18px; border-bottom: 1px solid #f1f5f9; font-size: 0.9rem; }
+        
+        .user-info { display: flex; align-items: center; gap: 12px; }
+        .user-photo { width: 40px; height: 40px; border-radius: 50%; border: 2px solid #e2e8f0; }
+        .badge { padding: 4px 10px; border-radius: 6px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; }
+        .badge-verified { background: #dcfce7; color: #15803d; }
+        
+        .status-online { display: inline-block; width: 8px; height: 8px; background: var(--success); border-radius: 50%; margin-right: 5px; }
+
+        .btn-register { background: var(--primary); color: white; border: none; padding: 12px 25px; border-radius: 10px; cursor: pointer; font-weight: 600; box-shadow: 0 4px 12px rgba(67, 56, 202, 0.3); }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2><i class="fa-solid fa-user-shield"></i> FAIAS Admin</h2>
+        <div class="nav-item"><i class="fa-solid fa-gauge"></i> Dashboard</div>
+        <div class="nav-item active"><i class="fa-solid fa-users"></i> Authorized Users</div>
+        <div class="nav-item"><i class="fa-solid fa-clock-rotate-left"></i>  Logs and Reports </div>
+        <div class="nav-item"><i class="fa-solid fa-gear"></i> System Settings</div>
+    </div>
+
+    <div class="main-content">
+        <div class="team-admin-header">
+            <div>
+                <span style="font-size: 0.8rem; color: #64748b; text-transform: uppercase; font-weight: bold;">System Administrators:</span>
+                <div style="margin-top: 5px; font-weight: 600; color: #1e293b;">Annu, Anushka, Ashmita & Vishakha <span class="admin-tag">CORE TEAM</span></div>
+            </div>
+            <button class="btn-register"><i class="fa-solid fa-plus"></i> Register New Face</button>
+        </div>
+
+        <div style="margin-bottom: 25px;">
+            <h1>Authorized Personnel</h1>
+            <p style="color: #64748b;">Manage individuals with permitted access to the secured zone.</p>
+        </div>
+
+        <div class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Authorized Member</th>
+                        <th>User ID</th>
+                        <th>Access Status</th>
+                        <th>Last Detection</th>
+                        <th>Activity</th>
+                    </tr>
+                </thead>
+                <tbody id="memberTable">
+                    
+                    <tr>
+                        <td>
+                            <div class="user-info">
+                                <img src="https://ui-avatars.com/api/?name=Lab+Assistant&background=6366f1&color=fff" class="user-photo">
+                                <div><strong>Authorized Lab Staff</strong><br><small>Staff ID: 102</small></div>
+                            </div>
+                        </td>
+                        <td>AUTH-002</td>
+                        <td><span class="badge badge-verified">Verified Access</span></td>
+                        <td><span class="status-online"></span> 10 mins ago</td>
+                        <td><i class="fa-solid fa-ellipsis" style="color:#94a3b8; cursor:pointer;"></i></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

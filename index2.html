@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAIAS - Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #4338ca;
+            --dark: #0f172a;
+            --danger: #ef4444;
+            --success: #10b981;
+            --sidebar-width: 260px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: #f1f5f9; display: flex; height: 100vh; overflow: hidden; }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--dark);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .sidebar h2 { font-size: 1.5rem; margin-bottom: 30px; display: flex; align-items: center; gap: 10px; }
+        .nav-links { list-style: none; flex-grow: 1; }
+        .nav-links li { padding: 12px 15px; border-radius: 8px; margin-bottom: 5px; cursor: pointer; transition: 0.3s; color: #94a3b8; }
+        .nav-links li:hover, .nav-links li.active { background: #1e293b; color: white; }
+        .nav-links li i { margin-right: 10px; width: 20px; }
+
+        /* Main Content */
+        .main-content { flex-grow: 1; overflow-y: auto; display: flex; flex-direction: column; }
+        .header { background: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; }
+
+        /* Stats Cards */
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 25px 30px; }
+        .stat-card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); border-left: 5px solid var(--primary); }
+        .stat-card.alert { border-left-color: var(--danger); }
+        .stat-card h3 { font-size: 0.8rem; color: #64748b; text-transform: uppercase; margin-bottom: 5px; }
+        .stat-card p { font-size: 1.8rem; font-weight: bold; color: #1e293b; }
+
+        /* Dashboard Layout (Feed & Logs) */
+        .dashboard-body { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; padding: 0 30px 30px 30px; flex-grow: 1; }
+        
+        .video-container { background: #000; border-radius: 15px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; min-height: 400px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+        .video-overlay { position: absolute; top: 20px; left: 20px; background: rgba(0,0,0,0.6); color: white; padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; border: 1px solid var(--success); }
+        .face-box { position: absolute; border: 2px solid var(--success); width: 120px; height: 120px; top: 30%; left: 40%; }
+        .face-box::after { content: "Authorized: User_01"; position: absolute; top: -25px; left: 0; background: var(--success); color: white; font-size: 0.7rem; padding: 2px 5px; }
+
+        .logs-panel { background: white; border-radius: 15px; padding: 20px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); display: flex; flex-direction: column; }
+        .logs-panel h4 { margin-bottom: 15px; color: #1e293b; display: flex; justify-content: space-between; }
+        .log-list { list-style: none; overflow-y: auto; }
+        .log-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f1f5f9; font-size: 0.85rem; }
+        .log-img { width: 40px; height: 40px; border-radius: 50%; background: #e2e8f0; }
+        .status-dot { width: 8px; height: 8px; border-radius: 50%; margin-left: auto; }
+
+        /* Intrusion Alert Overlay */
+        #alert-overlay { display: none; position: fixed; top: 20px; right: 20px; background: var(--danger); color: white; padding: 15px 25px; border-radius: 10px; animation: slideIn 0.5s ease; z-index: 1000; box-shadow: 0 10px 15px rgba(239, 68, 68, 0.3); }
+        @keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2><i class="fa-solid fa-shield-virus"></i> FAIAS</h2>
+        <ul class="nav-links">
+            <li class="active"><i class="fa-solid fa-gauge"></i> Dashboard</li>
+            <li><i class="fa-solid fa-users"></i> Authorized Users</li>
+            <li><i class="fa-solid fa-clock-rotate-left"></i> Logs & Reports</li>
+            <li><i class="fa-solid fa-gear"></i> System Settings</li>
+        </ul>
+        <div style="font-size: 0.7rem; color: #475569;">v1.0.2 - Stable Build</div>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <h3>Monitoring Control Center</h3>
+            <div style="display: flex; gap: 20px; align-items: center;">
+                <span style="color: var(--success); font-size: 0.9rem;"><i class="fa-solid fa-circle"></i> System Live</span>
+                <i class="fa-solid fa-bell" style="color: #64748b; cursor: pointer;"></i>
+                <div style="width: 35px; height: 35px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;">A</div>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card"><h3>Total Scans</h3><p id="scan-count">1,284</p></div>
+            <div class="stat-card"><h3>Authorized</h3><p>1,277</p></div>
+            <div class="stat-card alert"><h3>Intrusions</h3><p id="intrusion-count">7</p></div>
+            <div class="stat-card" style="border-left-color: #f59e0b;"><h3>Uptime</h3><p>99.9%</p></div>
+        </div>
+
+        <div class="dashboard-body">
+            <div class="video-container" style="background: #1e293b; display: flex; align-items: center; justify-content: center;">
+    <div class="video-overlay" style="z-index: 5;">
+        <i class="fa-solid fa-camera"></i> CAM_01 - FRONT DOOR
+    </div>
+    
+    <img src="{{ url_for('video_feed') }}" 
+         style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;">
+
+    <div id="detection-box" class="face-box" style="z-index: 10; pointer-events: none;"></div>
+</div>
+
+            <div class="logs-panel">
+                <h4>Recent Activities <span style="font-size: 0.7rem; color: var(--primary); cursor: pointer;">View All</span></h4>
+                <div class="log-list" id="activity-log">
+                    <div class="log-item">
+                        <div class="log-img"></div>
+                        <div><strong>Annu Kumari</strong><br><small>10:45 AM - Authorized</small></div>
+                        <div class="status-dot" style="background: var(--success);"></div>
+                    </div>
+                    <div class="log-item">
+                        <div class="log-img"></div>
+                        <div><strong>Anushka Srivastva</strong><br><small>10:42 AM - Authorized</small></div>
+                        <div class="status-dot" style="background: var(--success);"></div>
+                    </div>
+                     <div class="log-item">
+                        <div class="log-img"></div>
+                        <div><strong>Ashmita Pandey</strong><br><small>10:42 AM - Authorized</small></div>
+                        <div class="status-dot" style="background: var(--success);"></div>
+                    </div>
+                     <div class="log-item">
+                        <div class="log-img"></div>
+                        <div><strong>Vishakha Teotia</strong><br><small>10:42 AM - Authorized</small></div>
+                        <div class="status-dot" style="background: var(--success);"></div>
+                    </div>
+                </div>
+                <button onclick="triggerIntrusion()" style="margin-top: 20px; padding: 10px; border: none; background: #f1f5f9; border-radius: 8px; cursor: pointer; color: #475569; font-weight: 600;">Test Intrusion Alert</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="alert-overlay">
+        <i class="fa-solid fa-triangle-exclamation"></i> 
+        <strong>WARNING:</strong> Intruder Detected at Front Door!
+    </div>
+
+    <script>
+        function triggerIntrusion() {
+            // Change UI to Alert Mode
+            const alertBox = document.getElementById('alert-overlay');
+            const detectionBox = document.getElementById('detection-box');
+            const intrusionCounter = document.getElementById('intrusion-count');
+            
+            alertBox.style.display = 'block';
+            detectionBox.style.borderColor = '#ef4444';
+            detectionBox.innerHTML = '<span style="position: absolute; top: -25px; left: 0; background: #ef4444; color: white; font-size: 0.7rem; padding: 2px 5px;">UNKNOWN SUBJECT</span>';
+
+            // Update Log
+            const logList = document.getElementById('activity-log');
+            const newLog = document.createElement('div');
+            newLog.className = 'log-item';
+            newLog.innerHTML = `
+                <div class="log-img" style="background: #fee2e2;"></div>
+                <div><strong>Unknown Person</strong><br><small>Just Now - Intrusion</small></div>
+                <div class="status-dot" style="background: var(--danger);"></div>
+            `;
+            logList.prepend(newLog);
+
+            // Hide alert after 5 seconds
+            setTimeout(() => {
+                alertBox.style.display = 'none';
+                detectionBox.style.borderColor = '#10b981';
+                detectionBox.innerHTML = '';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAIAS - Advanced Analytics Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        :root { --primary: #4338ca; --dark: #0f172a; --danger: #ef4444; --success: #10b981; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: #f8fafc; display: flex; height: 100vh; overflow: hidden; }
+
+        /* Sidebar & Layout same as before */
+        .sidebar { width: 260px; background: var(--dark); color: white; padding: 20px; display: flex; flex-direction: column; }
+        .main-content { flex-grow: 1; overflow-y: auto; padding-bottom: 40px; }
+        .header { background: white; padding: 15px 30px; display: flex; justify-content: space-between; border-bottom: 1px solid #e2e8f0; sticky: top; }
+
+        /* Grid Layout for Analytics */
+        .analytics-container { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; padding: 25px 30px; }
+        .chart-card { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        
+        .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 0 30px 25px 30px; }
+        .stat-box { background: white; padding: 20px; border-radius: 12px; border-bottom: 4px solid var(--primary); }
+
+        .live-feed-small { height: 250px; background: #000; border-radius: 12px; position: relative; margin-top: 20px; display: flex; align-items: center; justify-content: center; color: white; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2><i class="fa-solid fa-shield-halved"></i> FAIAS</h2>
+        <div style="flex-grow:1">
+            <p style="color:#64748b; font-size: 0.7rem; margin-bottom: 10px;">MAIN MENU</p>
+            <div style="color: white; padding: 10px; background: #1e293b; border-radius: 8px;"><i class="fa-solid fa-chart-line"></i> Analytics</div>
+            <div style="color: #94a3b8; padding: 10px;"><i class="fa-solid fa-video"></i> Live Stream</div>
+            <div style="color: #94a3b8; padding: 10px;"><i class="fa-solid fa-file-export"></i> Export Reports</div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <h3>System Intelligence Dashboard</h3>
+            <button onclick="window.print()" style="padding: 8px 15px; cursor:pointer; background: var(--primary); color: white; border:none; border-radius: 5px;">
+                <i class="fa-solid fa-download"></i> Export PDF
+            </button>
+        </div>
+
+        <div class="stats-row" style="margin-top: 25px;">
+            <div class="stat-box"><h4>Weekly Scans</h4><p style="font-size: 1.5rem; font-weight: bold;">8,432</p></div>
+            <div class="stat-box" style="border-color: var(--danger)"><h4>Security Breaches</h4><p style="font-size: 1.5rem; font-weight: bold;">12</p></div>
+            <div class="stat-box" style="border-color: var(--success)"><h4>Auth Accuracy</h4><p style="font-size: 1.5rem; font-weight: bold;">98.4%</p></div>
+            <div class="stat-box"><h4>Active Cameras</h4><p style="font-size: 1.5rem; font-weight: bold;">04</p></div>
+        </div>
+
+        <div class="analytics-container">
+            <div class="chart-card">
+                <h4 style="margin-bottom: 20px;">Intrusion Frequency (Last 7 Days)</h4>
+                <canvas id="intrusionChart"></canvas>
+            </div>
+            
+            <div class="chart-card">
+                <h4>Detection Ratio</h4>
+                <canvas id="ratioChart" style="margin-top: 20px;"></canvas>
+                
+                <div class="live-feed-small">
+                    <span style="font-size: 0.7rem; position: absolute; top: 10px; left: 10px; color: var(--success)">● LIVE FEED</span>
+                    <i class="fa-solid fa-camera fa-2xl" style="opacity: 0.3"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Line Chart for Intrusions
+        const ctx1 = document.getElementById('intrusionChart').getContext('2d');
+        new Chart(ctx1, {
+            type: 'line',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: [{
+                    label: 'Intrusions Detected',
+                    data: [2, 5, 1, 8, 3, 2, 6],
+                    borderColor: '#ef4444',
+                    backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: { responsive: true, plugins: { legend: { display: false } } }
+        });
+
+        // Pie Chart for Ratio
+        const ctx2 = document.getElementById('ratioChart').getContext('2d');
+        new Chart(ctx2, {
+            type: 'doughnut',
+            data: {
+                labels: ['Authorized', 'Intruder'],
+                datasets: [{
+                    data: [95, 5],
+                    backgroundColor: ['#10b981', '#ef4444'],
+                    borderWidth: 0
+                }]
+            },
+            options: { cutout: '70%', plugins: { legend: { position: 'bottom' } } }
+        });
+    </script>
+</body>
+</html>
