@@ -1,49 +1,118 @@
-from flask import Flask, render_template, Response, request, redirect, url_for
-from pymongo import MongoClient
-import cv2
+from flask import Flask, request, jsonify
+from flask_cors import CORS
+import sqlite3
 
-# YEH LINE SABSE ZAROORI HAI (Iske bina @app.route kaam nahi karega)
 app = Flask(__name__)
+CORS(app)
 
-# 1. MongoDB Setup
-client = MongoClient("mongodb://localhost:27017/")
-db = client['FAIAS_DATABASE']
+def get_db():
+    conn = sqlite3.connect("database.db")
+    conn.row_factory = sqlite3.Row
+    return conn
 
-# 2. Camera Setup
-camera = cv2.VideoCapture(0)
+def create_tables():
+    conn = get_db()
+    cur = conn.cursor()
 
-def generate_frames():
-    while True:
-        success, frame = camera.read()
-        if not success:
-            break
-        else:
-            cv2.putText(frame, "LIVE MONITORING", (20, 40), 
-                        cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
-            ret, buffer = cv2.imencode('.jpg', frame)
-            frame = buffer.tobytes()
-            yield (b'--frame\r\n'
-                   b'Content-Type: image/jpeg\r\n\r\n' + frame + b'\r\n')
+    cur.execute("""
+    CREATE TABLE IF NOT EXISTS users(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT,
+        email TEXT UNIQUE,
+        password TEXT
+    )
+    """)
 
-# 3. ROUTES
-@app.route('/')
-def login_page():
-    return render_template('login.html')
+    cur.execute("""
+    CREATE TABLE IF NOT EXISTS alerts(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        message TEXT,
+        time DATETIME DEFAULT CURRENT_TIMESTAMP
+    )
+    """)
 
-@app.route('/login', methods=['GET', 'POST'])
+    cur.execute("""
+    CREATE TABLE IF NOT EXISTS feedback(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        email TEXT,
+        message TEXT
+    )
+    """)
+
+    conn.commit()
+    conn.close()
+
+create_tables()
+
+@app.route("/")
+def home():
+    return "FAIAS Backend Running"
+
+@app.route("/register", methods=["POST"])
+def register():
+    data = request.json
+    name = data.get("name")
+    email = data.get("email")
+    password = data.get("password")
+
+    conn = get_db()
+    cur = conn.cursor()
+
+    # Check if email already exists
+    existing_user = cur.execute(
+        "SELECT * FROM users WHERE email=?",
+        (email,)
+    ).fetchone()
+
+    if existing_user:
+        conn.close()
+        return jsonify({"error": "Email already registered"})
+
+    # Insert new user
+    cur.execute(
+        "INSERT INTO users (name, email, password) VALUES (?, ?, ?)",
+        (name, email, password)
+    )
+
+    conn.commit()
+    conn.close()
+
+    return jsonify({"message": "Registered Successfully"})
+
+
+@app.route("/login", methods=["POST"])
 def login():
-    if request.method == 'POST':
-        return redirect(url_for('dashboard'))
-    return render_template('login.html')
+    data = request.json
+    conn = get_db()
+    user = conn.execute(
+        "SELECT * FROM users WHERE email=? AND password=?",
+        (data["email"], data["password"])
+    ).fetchone()
+    conn.close()
 
-@app.route('/dashboard')
-def dashboard():
-    count = db.admin.count_documents({})
-    return render_template('dashboard.html', admin_count=count)
+    if user:
+        return jsonify({"message": "Login Successful"})
+    return jsonify({"error": "Invalid Credentials"})
 
-@app.route('/video_feed')
-def video_feed():
-    return Response(generate_frames(), mimetype='multipart/x-mixed-replace; boundary=frame')
+@app.route("/alerts")
+def alerts():
+    conn = get_db()
+    data = conn.execute("SELECT * FROM alerts").fetchall()
+    conn.close()
+    return jsonify([dict(x) for x in data])
+
+@app.route("/feedback", methods=["POST"])
+def feedback():
+    data = request.json
+    conn = get_db()
+    conn.execute(
+        "INSERT INTO feedback (email,message) VALUES (?,?)",
+        (data["email"], data["message"])
+    )
+    conn.commit()
+    conn.close()
+    return jsonify({"message": "Feedback Submitted"})
 
 if __name__ == "__main__":
+    print("Starting server...")
     app.run(debug=True)
