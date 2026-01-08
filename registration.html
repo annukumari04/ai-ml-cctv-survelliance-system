@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FAIAS | Register</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Tahoma, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f172a, #020617);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            width: 900px;
+            height: 500px;
+            background: #fff;
+            border-radius: 20px;
+            display: flex;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+        }
+
+        /* LEFT PANEL */
+        .left-panel {
+            width: 45%;
+            background: #4f46e5;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .left-panel h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .left-panel p {
+            font-size: 15px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        /* RIGHT PANEL */
+        .right-panel {
+            width: 55%;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        h2 {
+            font-size: 28px;
+            margin-bottom: 25px;
+            color: #111827;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border: 1px solid #d1d5db;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 2px rgba(79,70,229,0.2);
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 14px;
+            border-radius: 10px;
+            border: none;
+            background: #4f46e5;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #4338ca;
+        }
+
+        p {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #374151;
+        }
+
+        a {
+            color: #4f46e5;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                height: auto;
+                width: 90%;
+            }
+
+            .left-panel, .right-panel {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LEFT SIDE -->
+    <div class="left-panel">
+        <h1>FAIAS</h1>
+        <p>
+            Facial Authentication & Intrusion Alert System<br>
+            Secure • Smart • Real-time Monitoring
+        </p>
+        <br>
+        <p>Banasthali Vidyapith Project<br>
+        Department of Computer Science</p>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="right-panel">
+
+        <!-- 🔒 YOUR ORIGINAL CODE (UNCHANGED LOGIC) -->
+        <h2>Register</h2>
+        <input id="name" placeholder="Name">
+        <input id="email" placeholder="Email">
+        <input id="password" placeholder="Password" type="password">
+        <button onclick="register()">Register</button>
+
+        <script src="script.js"></script>
+
+        <p>Already have an account? <a href="login.html">Login</a></p>
+        <!-- 🔒 END -->
+
+    </div>
+
+</div>
+
+</body>
+</html>
